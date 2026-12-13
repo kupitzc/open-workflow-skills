@@ -1,0 +1,301 @@
+{
+  "format": 1,
+  "digest": "SHA-256",
+  "published_line_endings": "LF",
+  "files": {
+    "skills/claims-and-writing/SKILL.md": {
+      "sha256": "9ef8571768dc16898290cba0c1ba63a4377b328325e2126da051cc50ba5f59da",
+      "source": [
+        {
+          "package": "mira-bouncer",
+          "revision": "1258a29888fb8de2faede2df90e532b6bd881e3c",
+          "path": "skills/claims-and-writing/SKILL.md",
+          "sha256": "9ef8571768dc16898290cba0c1ba63a4377b328325e2126da051cc50ba5f59da"
+        }
+      ]
+    },
+    "skills/codify-your-cognition/SKILL.md": {
+      "sha256": "224a550fa28e15483026d7de9e9e5c47426f652b3d11028f43570178c863dbab",
+      "source": [
+        {
+          "package": "harmonizer-protocol",
+          "revision": "c50627ac19577c6dadb5bcc0eccc40e1e93dd8d2",
+          "path": "cockpit/skills/codify-your-cognition/SKILL.md",
+          "sha256": "b7ccd3df9b4ae1292b4acdee0eeb0a023e48d22b900193f264d87de3b1373387"
+        }
+      ]
+    },
+    "skills/codify-your-cognition/references/cognition-profile-template.md": {
+      "sha256": "f385c9bdabb9ef58102b6b16a47a8064a00e6f49fa77f65acfe447d0ea06f8a8",
+      "source": [
+        {
+          "package": "harmonizer-protocol",
+          "revision": "c50627ac19577c6dadb5bcc0eccc40e1e93dd8d2",
+          "path": "cockpit/skills/codify-your-cognition/references/cognition-profile-template.md",
+          "sha256": "f385c9bdabb9ef58102b6b16a47a8064a00e6f49fa77f65acfe447d0ea06f8a8"
+        }
+      ]
+    },
+    "skills/functionalism/SKILL.md": {
+      "sha256": "a2f9fc1c8fcf5859dc25c87bb431b0f70269bf59e76011cd2721abdf2f9d8c4f",
+      "source": [
+        {
+          "package": "functionalism",
+          "revision": "91d6f1706d712dd081d24f8d761e4126397eb070",
+          "path": "skills/functionalism/SKILL.md",
+          "sha256": "a2f9fc1c8fcf5859dc25c87bb431b0f70269bf59e76011cd2721abdf2f9d8c4f"
+        }
+      ]
+    },
+    "skills/harmonizer/SKILL.md": {
+      "sha256": "0cff1f8c81168976c5151102ed99baa0be9f86ba717285d45be4d21a05c74822",
+      "source": [
+        {
+          "package": "harmonizer",
+          "revision": "1f551aa68e83362a33e81be77c099bdea14310df",
+          "path": "skills/harmonizer/SKILL.md",
+          "sha256": "0cff1f8c81168976c5151102ed99baa0be9f86ba717285d45be4d21a05c74822"
+        }
+      ]
+    },
+    "skills/harmonizer/references/handoff-checklist.md": {
+      "sha256": "808e7a0ec03bc3bf9eabbc923433cb010aa83517eaeb6101eff3ba1b04a0966e",
+      "source": [
+        {
+          "package": "harmonizer",
+          "revision": "1f551aa68e83362a33e81be77c099bdea14310df",
+          "path": "skills/harmonizer/references/handoff-checklist.md",
+          "sha256": "808e7a0ec03bc3bf9eabbc923433cb010aa83517eaeb6101eff3ba1b04a0966e"
+        }
+      ]
+    },
+    "skills/harmonizer/references/mission-contract-template.json": {
+      "sha256": "1b45a9b4911103f88ef5133764b279a8d0b5d381b90b9a7839e2abccf0ce5e8c",
+      "source": [
+        {
+          "package": "harmonizer",
+          "revision": "1f551aa68e83362a33e81be77c099bdea14310df",
+          "path": "skills/harmonizer/references/mission-contract-template.json",
+          "sha256": "1b45a9b4911103f88ef5133764b279a8d0b5d381b90b9a7839e2abccf0ce5e8c"
+        }
+      ]
+    },
+    "skills/harmonizer/references/start-here-template.md": {
+      "sha256": "2001ddb520dfa106b6323b8ca6e864f0c0394b102a68bf334b0e26d0c0d4ad52",
+      "source": [
+        {
+          "package": "harmonizer",
+          "revision": "1f551aa68e83362a33e81be77c099bdea14310df",
+          "path": "skills/harmonizer/references/start-here-template.md",
+          "sha256": "2001ddb520dfa106b6323b8ca6e864f0c0394b102a68bf334b0e26d0c0d4ad52"
+        }
+      ]
+    },
+    "skills/harmonizer/scripts/check_review.py": {
+      "sha256": "79324b3cd7a330d44c7b8bbafa12b3cc901d74c11f713e58364e6fbc7a2bf387",
+      "source": [
+        {
+          "package": "harmonizer",
+          "revision": "1f551aa68e83362a33e81be77c099bdea14310df",
+          "path": "skills/harmonizer/scripts/check_review.py",
+          "sha256": "79324b3cd7a330d44c7b8bbafa12b3cc901d74c11f713e58364e6fbc7a2bf387"
+        }
+      ]
+    },
+    "skills/hypothesis-workshop/SKILL.md": {
+      "sha256": "7a422aba9b33206c188e920c312cc708ae03125e7d9bfce120b7bc3fab66b306",
+      "source": [
+        {
+          "package": "mira-bouncer",
+          "revision": "1258a29888fb8de2faede2df90e532b6bd881e3c",
+          "path": "skills/hypothesis-workshop/SKILL.md",
+          "sha256": "7a422aba9b33206c188e920c312cc708ae03125e7d9bfce120b7bc3fab66b306"
+        }
+      ]
+    },
+    "skills/knowledge-mapper/SKILL.md": {
+      "sha256": "804d4eecfdbff01015f5007cae6db02edf238b94e043c09fbafc9082cb267e41",
+      "source": [
+        {
+          "package": "knowledge-mapper",
+          "revision": "e3dce434029d86f85f9dcce25e5c7298473c6fd2",
+          "path": "skills/knowledge-mapper/SKILL.md",
+          "sha256": "804d4eecfdbff01015f5007cae6db02edf238b94e043c09fbafc9082cb267e41"
+        },
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/knowledge-mapper/SKILL.md",
+          "sha256": "804d4eecfdbff01015f5007cae6db02edf238b94e043c09fbafc9082cb267e41"
+        }
+      ]
+    },
+    "skills/knowledge-mapper/references/intake-interview-guide.md": {
+      "sha256": "5238c7a10ff706e323bc89ec6f74bbf4664759f57338468ac882419f4fe3aa7f",
+      "source": [
+        {
+          "package": "knowledge-mapper",
+          "revision": "e3dce434029d86f85f9dcce25e5c7298473c6fd2",
+          "path": "skills/knowledge-mapper/references/intake-interview-guide.md",
+          "sha256": "5238c7a10ff706e323bc89ec6f74bbf4664759f57338468ac882419f4fe3aa7f"
+        },
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/knowledge-mapper/references/intake-interview-guide.md",
+          "sha256": "5238c7a10ff706e323bc89ec6f74bbf4664759f57338468ac882419f4fe3aa7f"
+        }
+      ]
+    },
+    "skills/knowledge-mapper/references/knowledge-graph-schema.json": {
+      "sha256": "e2902212d7b2244a7a436d38cf65ded073714bbe7925232838533540add0bfeb",
+      "source": [
+        {
+          "package": "knowledge-mapper",
+          "revision": "e3dce434029d86f85f9dcce25e5c7298473c6fd2",
+          "path": "skills/knowledge-mapper/references/knowledge-graph-schema.json",
+          "sha256": "e2902212d7b2244a7a436d38cf65ded073714bbe7925232838533540add0bfeb"
+        },
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/knowledge-mapper/references/knowledge-graph-schema.json",
+          "sha256": "e2902212d7b2244a7a436d38cf65ded073714bbe7925232838533540add0bfeb"
+        }
+      ]
+    },
+    "skills/knowledge-mapper/references/knowledge-map-template.md": {
+      "sha256": "3b24b1d552c9cd8d147b0d0e0928ed3dfc37571ad482475d8a3eabcf8ecf2f70",
+      "source": [
+        {
+          "package": "knowledge-mapper",
+          "revision": "e3dce434029d86f85f9dcce25e5c7298473c6fd2",
+          "path": "skills/knowledge-mapper/references/knowledge-map-template.md",
+          "sha256": "3b24b1d552c9cd8d147b0d0e0928ed3dfc37571ad482475d8a3eabcf8ecf2f70"
+        },
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/knowledge-mapper/references/knowledge-map-template.md",
+          "sha256": "3b24b1d552c9cd8d147b0d0e0928ed3dfc37571ad482475d8a3eabcf8ecf2f70"
+        }
+      ]
+    },
+    "skills/knowledge-mapper/scripts/check_map.py": {
+      "sha256": "30c6b64a3981f2ec351a7b4b287d5c4c70253afebb9476bae536b98166929245",
+      "source": [
+        {
+          "package": "knowledge-mapper",
+          "revision": "e3dce434029d86f85f9dcce25e5c7298473c6fd2",
+          "path": "skills/knowledge-mapper/scripts/check_map.py",
+          "sha256": "30c6b64a3981f2ec351a7b4b287d5c4c70253afebb9476bae536b98166929245"
+        },
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/knowledge-mapper/scripts/check_map.py",
+          "sha256": "30c6b64a3981f2ec351a7b4b287d5c4c70253afebb9476bae536b98166929245"
+        }
+      ]
+    },
+    "skills/owl-factory/SKILL.md": {
+      "sha256": "212c3ed76074d4b5793cf4fc8d78f18b022b2eaa67ec4dc79acdae8026544c6e",
+      "source": [
+        {
+          "package": "owl-factory",
+          "revision": "d90725631abec214de9473a534b5cba8f20d4118",
+          "path": "skills/owl-factory/SKILL.md",
+          "sha256": "212c3ed76074d4b5793cf4fc8d78f18b022b2eaa67ec4dc79acdae8026544c6e"
+        }
+      ]
+    },
+    "skills/owl-factory/references/job-card.md": {
+      "sha256": "76a3a2adf9420b6ae86870308685ad842eb601b8649109f573f10fcf62d87f30",
+      "source": [
+        {
+          "package": "owl-factory",
+          "revision": "d90725631abec214de9473a534b5cba8f20d4118",
+          "path": "skills/owl-factory/references/job-card.md",
+          "sha256": "76a3a2adf9420b6ae86870308685ad842eb601b8649109f573f10fcf62d87f30"
+        }
+      ]
+    },
+    "skills/preregistration-review/SKILL.md": {
+      "sha256": "e85d5f9c40919460b65546fb071e2e2685bbcd07233640021b94d93621e672a4",
+      "source": [
+        {
+          "package": "mira-bouncer",
+          "revision": "1258a29888fb8de2faede2df90e532b6bd881e3c",
+          "path": "skills/preregistration-review/SKILL.md",
+          "sha256": "e85d5f9c40919460b65546fb071e2e2685bbcd07233640021b94d93621e672a4"
+        }
+      ]
+    },
+    "skills/reproducible-handoff/SKILL.md": {
+      "sha256": "00699be8cd0bbabc32138df16582ddfb77976c91a53cf3f4ef29735aa0f4dee1",
+      "source": [
+        {
+          "package": "mira-bouncer",
+          "revision": "1258a29888fb8de2faede2df90e532b6bd881e3c",
+          "path": "skills/reproducible-handoff/SKILL.md",
+          "sha256": "00699be8cd0bbabc32138df16582ddfb77976c91a53cf3f4ef29735aa0f4dee1"
+        }
+      ]
+    },
+    "skills/responsible-co-cognition/SKILL.md": {
+      "sha256": "b531145dd0431058be838094fd9b3c1f8e128e2fd4c628cc8ab2e5a22ddacec6",
+      "source": [
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/responsible-co-cognition/SKILL.md",
+          "sha256": "b531145dd0431058be838094fd9b3c1f8e128e2fd4c628cc8ab2e5a22ddacec6"
+        }
+      ]
+    },
+    "skills/responsible-co-cognition/references/co-cognition-checklist.md": {
+      "sha256": "6759cec0f65c31514316e8d771df628b33bc42c3e4ec92c34b95df2487364068",
+      "source": [
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/responsible-co-cognition/references/co-cognition-checklist.md",
+          "sha256": "6759cec0f65c31514316e8d771df628b33bc42c3e4ec92c34b95df2487364068"
+        }
+      ]
+    },
+    "skills/responsible-co-cognition/references/worked-examples.md": {
+      "sha256": "7ee8861a3b2eeff676895e80a935c68b1c592d4956af6d163ef490a837e1ed2d",
+      "source": [
+        {
+          "package": "responsible-co-cognition",
+          "revision": "083da7dfbc742db5622fcb91b7ded05800dd0f70",
+          "path": "skills/responsible-co-cognition/references/worked-examples.md",
+          "sha256": "7ee8861a3b2eeff676895e80a935c68b1c592d4956af6d163ef490a837e1ed2d"
+        }
+      ]
+    },
+    "skills/scientific-audit/SKILL.md": {
+      "sha256": "285bf2b51a26fa1a8940117de39141b806f1f704af05aa8d7da6fa9f5d6a4b33",
+      "source": [
+        {
+          "package": "mira-bouncer",
+          "revision": "1258a29888fb8de2faede2df90e532b6bd881e3c",
+          "path": "skills/scientific-audit/SKILL.md",
+          "sha256": "285bf2b51a26fa1a8940117de39141b806f1f704af05aa8d7da6fa9f5d6a4b33"
+        }
+      ]
+    },
+    "skills/scientific-voice/SKILL.md": {
+      "sha256": "a5811ac4d3581ae23a10c56a9c0afa53d66da22080ba17f7e777f398173e6396",
+      "source": [
+        {
+          "package": "mira-bouncer",
+          "revision": "1258a29888fb8de2faede2df90e532b6bd881e3c",
+          "path": "skills/scientific-voice/SKILL.md",
+          "sha256": "a5811ac4d3581ae23a10c56a9c0afa53d66da22080ba17f7e777f398173e6396"
+        }
+      ]
+    }
+  }
+}
