@@ -48,13 +48,24 @@
       ]
     },
     "skills/harmonizer/SKILL.md": {
-      "sha256": "0cff1f8c81168976c5151102ed99baa0be9f86ba717285d45be4d21a05c74822",
+      "sha256": "106ef44c3d8805e8a8243cebb4a8dea13a0dea2e780ecba583792ddefe1455af",
       "source": [
         {
           "package": "harmonizer",
-          "revision": "1f551aa68e83362a33e81be77c099bdea14310df",
+          "revision": "45f04a5980180a49efbd4eef0525135463cc1f04",
           "path": "skills/harmonizer/SKILL.md",
-          "sha256": "0cff1f8c81168976c5151102ed99baa0be9f86ba717285d45be4d21a05c74822"
+          "sha256": "106ef44c3d8805e8a8243cebb4a8dea13a0dea2e780ecba583792ddefe1455af"
+        }
+      ]
+    },
+    "skills/harmonizer/references/abstraction-interaction.md": {
+      "sha256": "fd7f39826455d3cf6eae1028b6c62b402cf09ff3c092a0177f48ba16874b9265",
+      "source": [
+        {
+          "package": "harmonizer",
+          "revision": "45f04a5980180a49efbd4eef0525135463cc1f04",
+          "path": "skills/harmonizer/references/abstraction-interaction.md",
+          "sha256": "fd7f39826455d3cf6eae1028b6c62b402cf09ff3c092a0177f48ba16874b9265"
         }
       ]
     },
@@ -88,6 +99,17 @@
           "revision": "1f551aa68e83362a33e81be77c099bdea14310df",
           "path": "skills/harmonizer/references/start-here-template.md",
           "sha256": "2001ddb520dfa106b6323b8ca6e864f0c0394b102a68bf334b0e26d0c0d4ad52"
+        }
+      ]
+    },
+    "skills/harmonizer/scripts/check_abstraction.py": {
+      "sha256": "0d33a6a4fc67b35a96e3a75d1f8ebf6bd0fc37d41211d0fd0eeec9680174f81b",
+      "source": [
+        {
+          "package": "harmonizer",
+          "revision": "45f04a5980180a49efbd4eef0525135463cc1f04",
+          "path": "skills/harmonizer/scripts/check_abstraction.py",
+          "sha256": "0d33a6a4fc67b35a96e3a75d1f8ebf6bd0fc37d41211d0fd0eeec9680174f81b"
         }
       ]
     },

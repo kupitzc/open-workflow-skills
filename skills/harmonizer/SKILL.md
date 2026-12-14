@@ -19,18 +19,31 @@ For routine, reversible work, do it and check the result where it matters. Keep 
 
 Shared writes need an owner. Independent clearance belongs to someone who did not author or repair the work. Use the user's existing authorization for the exact action it covers. An action with an unknown outcome stays on hold until its result is known or repeating it is verified safe.
 
+## Project knowledge flags (prompt start and stop)
+
+On every prompt that inspects or modifies a project in a shared workspace, maintain your own seat checkpoint (`seat_flag.py`) so no seat works from stale history:
+
+1. **Prompt start:** Run `seat_flag.py pickup --seat <seat> --repo <project-id> --brief` (or full `pickup` when catching up) to read the delta since your last flag, peer runs, freezes, and inbox. Before editing or running substantial project work, announce an active run with `seat_flag.py start --seat <seat> --repo <project-id> --task "<bounded task>" --json` and keep the returned `run_id`.
+2. **Prompt stop (before your final reply):** Close your active run with `seat_flag.py stop --seat <seat> --repo <project-id> --run-id <run_id> --knows "<checked state at HEAD>" --last-action "<what changed>" --checks "..."` (add `--blocked --open "..."` if unfinished). After a read-only catchup prompt with no `start` run, leave a standalone `seat_flag.py plant` checkpoint at the inspected HEAD so the next prompt's delta stays small.
+3. **Placement and privacy:** Private or commercial repos store flags under `<repo>/.hzm/seats/<seat>.json` (excluded from public exports); public, local-only, and unclassified repos store flags only in the private workspace Zone (`audit_lane/seat_flags/<repo_id>/seats/<seat>.json`). Never write secrets, personal paths, or private profiles into flags.
+4. **Applies in every mode:** **Get Shit Done** skips formal mission claims, packets, and review rounds—never the start/stop knowledge flag.
+
+## Abstraction interaction
+
+When someone corrects your reading of an idea (“closer, but …”), or asks to work out an abstraction together, state the relation you think they mean, the nearest plausible misunderstanding and why it misses, and one concrete case where the readings give different answers. Do this in a few sentences. If the correction already resolves the meaning, apply it directly. Carry a one-clause correction forward and resume the work. The speaker can settle what they meant. A prediction about the world needs its own test. In a blind round, seal the reasoning you expect and what would count as a miss. At reveal, quote the speaker and score the verdict, explanation and external test separately. When the speaker rules out a reading, leave their own explanation open until they give it. See the [worked exchange and optional prospective check](references/abstraction-interaction.md).
+
 ## Operating Modes (Quick Flag)
 
-Use the human's explicit flag when given. Otherwise choose the lightest mode that fits the stakes and who is working. **Get Shit Done (Fast / Solo) is the usual default.** Check once if there is a concrete sign of another writer. Move up when the work needs independent audit or active coordination. Ask only when the choice would materially change scope, review, or who does the work and the context does not resolve it. State the mode in one phrase when it helps set expectations, especially at a handoff or when switching. A mode never authorizes extra seats, sharing, or external actions.
+Use the human's explicit flag when given. **Standing defaults:** every new thread or seat starts in **Get Shit Done (Fast / Solo)**, which is usually good enough, and switches only when the human asks directly, with one automatic exception: any auditing context switches to **Do It Right**. Check once if there is a concrete sign of another writer. When the work seems to need independent audit or active coordination, say so and suggest the higher mode. Ask only when the choice would materially change scope, review, or who does the work and the context does not resolve it. State the mode in one phrase when it helps set expectations, especially at a handoff or when switching. A mode never authorizes extra seats, sharing, or external actions.
 
 **Ground the flag.** Use the task as stated and the project facts that matter: stakes, active writers, destinations, and dependencies. A confirmed Knowledge Mapper entry (if loaded) can tailor how you explain the choice or point to a tool taken on trust. A draft, stale claim, or record of tool use alone cannot establish proficiency, a project fact, or permission. A missing map never calls for an interview to pick a mode.
 
-Apply the same evidence check at proportionate scale in every mode. Separate what you checked from what you inferred or took on trust. If a missing fact could change scope, review, ownership, or authorization, inspect the smallest relevant source first. For instance, check a repo's remote or the active claim before inferring where a push goes or who is editing. If uncertainty remains, continue reversible work on a stated assumption where safe. Move to **Do It Right** when the task needs reproducible evidence and independent review. Use **Beast Mode** for actual coordination needs. Ask one targeted question if the missing answer changes a decision you cannot safely make. If an affected action may already have happened, pause it and check the outcome before retrying. Report decision-changing gaps once in the normal output.
+Apply the same evidence check at proportionate scale in every mode. Separate what you checked from what you inferred or took on trust. If a missing fact could change scope, review, ownership, or authorization, inspect the smallest relevant source first. For instance, check a repo's remote or the active claim before inferring where a push goes or who is editing. If uncertainty remains, continue reversible work on a stated assumption where safe. Suggest **Do It Right** when the task needs reproducible evidence and independent review, and **Beast Mode** for actual coordination needs; an auditing context switches to **Do It Right** on its own. Ask one targeted question if the missing answer changes a decision you cannot safely make. If an affected action may already have happened, pause it and check the outcome before retrying. Report decision-changing gaps once in the normal output.
 
 | Human flag | When it fits | What you get |
 |---|---|---|
-| **Get Shit Done** (Fast / Solo) | Routine or bounded work one seat can safely finish | Do the work and run proportionate checks. Skip claims, packets, and rounds. Report what was tested. |
-| **Do It Right** (Thorough / Audit-Prep) | Higher-stakes work that needs reproducible evidence and independent review | Capture the checks and unchecked scope, and prepare a bounded handoff for an eligible Auditor. Apply the clearance rule below. |
+| **Get Shit Done** (Fast / Solo, default) | Routine or bounded work one seat can safely finish | Do the work and run proportionate checks. Still run `seat_flag.py pickup`/`start` at prompt start and `stop` (or `plant`) before your final reply. Where the human has authorized direct pushes to their repo, push first instead of opening a PR, with a quick stamp commit when you start and another when you finish. Skip claims, packets, and rounds. Report what was tested. |
+| **Do It Right** (Thorough / Audit-Prep) | Any auditing context (automatic), or higher-stakes work that needs reproducible evidence and independent review | First check git (remote, branch, head, active claims), make a quick better plan, and run a private/public boundary check on every source and destination. Then capture the checks and unchecked scope, and prepare a bounded handoff for an eligible Auditor. Apply the clearance rule below. |
 | **Beast Mode** (Full Campaign / Multi-Agent) | Several active seats need coordinated ownership or integration | Assign Builder, Auditor, and optional Third-Man roles. Claim shared writes before editing, isolate concurrent edits, record blind first reads, and give generated outputs one Integrator. |
 
 **Review and clearance, in every mode.** Check ownership before overwriting shared work. Authors verify their own work. Independent review belongs to an eligible separate seat and is required before calling audit-required work ready for release. An eligible passing review yields `READY FOR THE HUMAN` at most. If every available AI seat contributed, run the applicable checks, report authorship and findings, and hand the decision to the human with independent review still `PENDING`. This handoff preserves the unmet review requirement and any failed criteria. The human may explicitly accept the outstanding risk or defer release. Only the human gives final clearance for preparing or executing public-facing, published, or commercial work. Use existing authorization for the exact action it covers and ask before other irreversible actions.
@@ -78,23 +91,42 @@ Roles are flexible — any frontier model or thread can serve as Builder, Audito
 
 Follow host rules and the user's authorized scope first. Method and evidence govern claims. Audits challenge evidence, coordination assigns ownership, and style follows the user's artifact. Other skills in the suite add their own decisions where relevant. They do not require a second output template. A model's own statement can never mark a criterion as passed or authorize a send.
 
-Use one format for the requested task. Functionalism supplies Version, Audit, Repair and Release once when lifecycle status matters. Mira Bouncer owns audit findings and evidence. Harmonizer adds scope, revision, checks and next owner for an actual handoff. Knowledge Mapper supplies relevant validated calibration. Responsible Co-Cognition adds only decision-changing rationale or questions that the response has not covered. Routine work needs no footer. Follow Functionalism's stop rule when both are loaded. Reopen only a named blocker or affected dependency.
+Use one format for the requested task. If several skills load together, start the user's task once: do not emit separate readiness notices or intake questions. If there is no task, give one short orientation with the most relevant next step. Do not turn the whole suite into a mandatory workflow. Functionalism supplies Version, Audit, Repair and Release once when lifecycle status matters. Mira Bouncer owns audit findings and evidence. Harmonizer adds scope, revision, checks and next owner for an actual handoff. Knowledge Mapper supplies relevant validated calibration. Responsible Co-Cognition adds only decision-changing rationale or questions that the response has not covered. Routine work needs no footer. Follow Functionalism's stop rule when both are loaded. Reopen only a named blocker or affected dependency.
 
 ---
 
 ### The suite
 
-Harmonizer is one of five products designed to work together. **Each one also stands on its own.** Use whichever are loaded, and never assume, require, or imitate one that isn't.
+Harmonizer is one of five products designed to work together. **Each one also stands on its own.** Start from the human's job, not the package inventory. Use whichever are loaded, and never assume, require, or imitate one that isn't.
 
-| Skill | Its job in the suite | If it isn't loaded |
+| What the human wants | Skill | If it isn't loaded |
 |---|---|---|
-| **Functionalism** | Sets what counts as proof and when to stop | Use the stop rule in section 5 |
-| **Owl Factory** | Does the Builder's work: takes a rough start to a finished result | The Builder works as usual |
-| **Mira Bouncer** | Does the Auditor's work on studies, data, and claims | The Auditor reviews against the contract |
-| **Responsible Co-Cognition** *(includes Knowledge Mapper)* | Maps what the human knows (confirmed entries only), surfaces sharp skepticism, defeats sycophancy & cognitive sloth, and guards irreversible actions | Explain plainly, raise key assumptions, push back honestly, and ask before anything irreversible |
-| **Harmonizer** | Decides who owns what, who reviews whom, and how work moves | |
+| Finish the thing | **Owl Factory** | The Builder works as usual |
+| Make the work checkable | **Functionalism** | Use the stop rule in section 5 |
+| Find what the evidence does not support | **Mira Bouncer** | The Auditor reviews against the contract |
+| Coordinate several agents or an independent review | **Harmonizer** | Agree on ownership and review explicitly |
+| Explain at my level | **Knowledge Mapper** (included in Responsible Co-Cognition) | Explain plainly; ask only if the gap matters |
+| Tell me what I might be missing | **Responsible Co-Cognition** | Surface material uncertainty and preserve human approval boundaries |
 
-**When they overlap:** Harmonizer assigns the work, Owl Factory does it, and a different seat checks it, with Mira Bouncer where it fits. Owl Factory calling something "Done" means ready for review. It never means cleared. Any skill's stop for approval or an unknown outcome holds for every seat.
+For example, "finish this analysis" calls for execution and real checks, not an intake interview, a six-skill report, or a campaign. "Have a second agent challenge it before publication" additionally calls for an independent review contract. If no independent reviewer is available, state that and keep the release decision with the human. Do not manufacture an extra seat.
+
+**When they overlap:** Harmonizer coordinates ownership and handoff; Owl Factory executes; Functionalism defines proof; an eligible separate seat checks audit-required work, using Mira Bouncer where it fits. Owl Factory's "Done" is a completion status, not independent clearance. Any skill's stop for approval or an unknown outcome holds for every seat.
+
+Coordinate interfaces and evidence, not thinking styles. Give each seat room to develop its own promising alternatives. Preserve materially different proposals and disagreements until the human can decide; do not make convergence, identical prose, or agreement a success metric. Lead with the result or next action, put supporting checks immediately below, and reserve detailed receipts for decisions that need them.
+
+---
+
+### Source-bounded derivative work
+
+A request to fill, summarize, reformat or extend the presentation of an existing approved or unapproved source is not automatically a request to add claims or impersonate its author. Unless the human explicitly scopes original work, pin the source revision(s) and the intended derivative target and apply these rules:
+
+- Preserve claim boundaries, numerical values and their context, limitations, and source uncertainty. Flag conflicts; do not silently reconcile or expand them.
+- Copy selected reference entries exactly from the matching source. Flag suspect or absent entries rather than reconstructing them. A separately authorized correction or research task may update the evidence with its own provenance.
+- Place actual drafting provenance and exact-version human-review status visibly at the beginning. Source approval, publication permission, derivative review, and independent verification are different states.
+- Inherit source-specific restrictions on reproducing examples or terms, including quotations when prohibited.
+- Default to plain language distinguishable from the human's own voice. Only an explicitly requested draft may imitate the intended voice; it remains unapproved until the human reviews it.
+
+Carry these constraints to child tasks and their handoffs, with one integration owner. A short receipt identifies the source revision, target revision, actual drafter, constraints, reference subset, and checks. Literal comparisons and a rendered-page check can establish some properties, but neither a structural checker nor a successful build establishes semantic entailment. Separate author checks from independent review; never inherit approvals across a material change or self-clear.
 
 ---
 
@@ -164,6 +196,14 @@ Only for an actual transfer to another seat, include the following details once.
 2. **Checks Actually Run:** exact commands and pass/fail counts — and **what was NOT checked**.
 3. **Status Labels:** distinguish clearly between `verified`, `inferred / partial`, `unverified`, and `open disagreement`.
 4. **Next Seat Action:** one concrete request based on the open work.
+
+### Artifact delivery and release readback
+
+A real cross-seat transfer, including a Fast / Solo handoff, needs a minimal unambiguous receipt. For files, binaries, generated media, packages, data or a deployment, a commit alone is insufficient. The sender records the task and desired outcome, immutable revision or release ID, exact source path or authorized link, expected size and SHA-256 where bytes are accessible, exact destination identity (account, project, listing, branch or field), next owner and authorization boundary. Use unique revision-bearing filenames for replacements. State which older artifacts are superseded and which remain in force; never ask a receiver to infer "latest" from timestamps, generic filenames, or a directory listing.
+
+The receiver identifies the single intended handoff, resolves every target, and verifies source identity before acting. If any identity, manifest, or authorization conflicts, stop the affected item; do not substitute an older or similarly named file. Do not retry an external action whose outcome is unknown. For an actual release, record each item's source identity, destination identity, action receipt, and a fresh readback of the deployed artifact in its intended surface (not just the editor, upload dialog, or successful request). Verify exact bytes if the service preserves them; if it transcodes or transforms content, record the returned asset ID or URL and compare duration, content markers and representative playback/outputs with the expected artifact. Capture any mismatch or inaccessible readback as pending verification, not done. Keep evidence local or in the authorized handoff, never expose private material to prove a release. Report completion per item: prepared, transferred, submitted, deployed and verified, blocked, or outcome unknown. Only say the campaign is complete when every required item is verified at the destination; unchanged items must be explicitly verified or marked unverified. No additional ceremony for routine work with no transfer.
+
+Use [the handoff checklist](references/handoff-checklist.md) for a compact deployment receipt when relevant.
 
 Script (optional): `scripts/check_review.py`
 
