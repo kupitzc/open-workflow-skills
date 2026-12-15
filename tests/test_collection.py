@@ -1,4 +1,4 @@
-"""Check standalone contents and execute both validators on synthetic records."""
+"""Check standalone contents and execute all three validators on synthetic records."""
 import copy
 import hashlib
 import json
@@ -12,6 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = ROOT / "skills/harmonizer/scripts/check_review.py"
+ABSTRACTION = ROOT / "skills/harmonizer/scripts/check_abstraction.py"
 MAP = ROOT / "skills/knowledge-mapper/scripts/check_map.py"
 
 
@@ -72,3 +73,57 @@ class CollectionTests(unittest.TestCase):
         node["tier"] = "expert"
         code, result = invoke(MAP, draft, confirmation)
         self.assertEqual((code, result["accepted_graph"]["nodes"]), (3, []))
+
+    def test_abstraction_seal_and_score(self):
+        trial = {
+            "relation": "Portable export means a second operator can restore and verify history offline.",
+            "near_miss": "A UI download button tied to the original host.",
+            "intent": {"question": "Does the second reading match your intent?", "predict": "yes"},
+            "transfer": {"question": "Can a second operator restore it offline?", "predict": "yes"},
+            "explanation": {
+                "expected": "Names offline operator independence as the boundary.",
+                "miss": "Treats any file download as sufficient.",
+            },
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "trial.json"
+            path.write_text(json.dumps(trial), encoding="utf-8")
+
+            def run_cli(*cli_args):
+                return subprocess.run(
+                    [sys.executable, "-I", "-B", str(ABSTRACTION), *cli_args],
+                    capture_output=True, timeout=10, text=True, check=False,
+                )
+
+            sealed = run_cli("seal", str(path))
+            self.assertEqual(sealed.returncode, 0, sealed.stderr)
+            digest = sealed.stdout.strip()
+            self.assertEqual(digest, hashlib.sha256(path.read_bytes()).hexdigest())
+
+            # Clean score with explanation rubric + evidence
+            scored = run_cli(
+                "score", str(path), digest,
+                "--intent", "yes", "--transfer", "no",
+                "--explanation", "hit", "--evidence", "Cited independent offline restore.",
+            )
+            self.assertEqual(scored.returncode, 0, scored.stderr)
+            self.assertEqual(
+                json.loads(scored.stdout),
+                {
+                    "intent": "hit",
+                    "transfer": "miss",
+                    "explanation": "hit",
+                    "evidence": "Cited independent offline restore.",
+                },
+            )
+
+            # Reject missing evidence, unsealed partial rating, and tampered file bytes
+            bad_ev = run_cli("score", str(path), digest, "--explanation", "hit", "--evidence", "   ")
+            self.assertNotEqual(bad_ev.returncode, 0)
+            bad_partial = run_cli(
+                "score", str(path), digest, "--explanation", "partial", "--evidence", "halfway"
+            )
+            self.assertNotEqual(bad_partial.returncode, 0)
+            path.write_text(json.dumps({**trial, "near_miss": "Edited after seal"}), encoding="utf-8")
+            tampered = run_cli("score", str(path), digest, "--intent", "yes")
+            self.assertNotEqual(tampered.returncode, 0)
